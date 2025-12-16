@@ -1,0 +1,38 @@
+DB name = healthcare_chatbot
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE symptoms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    symptom_name VARCHAR(200) NOT NULL,
+    description TEXT
+);
+CREATE TABLE english_medicine (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    symptom_id INT NOT NULL,
+    medicine_name VARCHAR(200),
+    dosage VARCHAR(100),
+    advice TEXT,
+    FOREIGN KEY (symptom_id) REFERENCES symptoms(id)
+);
+CREATE TABLE siddha_medicine (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    symptom_id INT NOT NULL,
+    medicine_name VARCHAR(200),
+    preparation TEXT,
+    advice TEXT,
+    FOREIGN KEY (symptom_id) REFERENCES symptoms(id)
+);
+CREATE TABLE chat_history (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    user_message TEXT,
+    bot_reply TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);

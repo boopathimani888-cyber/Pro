@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+</head>
+
+<body style="
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#fee2e2,#ffe4e6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+">
+
+<div style="
+    width:380px;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+">
+
+    <h2 style="text-align:center;color:#be123c;">🔐 Login</h2>
+    <p style="text-align:center;color:#555;margin-bottom:20px;">
+        Access your healthcare chatbot
+    </p>
+
+    <form action="login.php" method="post">
+
+        <input type="email" name="email" placeholder="Email Address" required
+        style="width:100%;padding:12px;margin-bottom:15px;
+        border-radius:10px;border:1px solid #fecaca;">
+
+        <!-- PASSWORD WITH EYE -->
+        <div style="position:relative;">
+            <input type="password" id="loginPass" name="password" placeholder="Password" required
+            style="width:100%;padding:12px;padding-right:40px;margin-bottom:20px;
+            border-radius:10px;border:1px solid #fecaca;">
+            
+            <span onclick="toggleLoginPass()" style="
+                position:absolute;
+                right:12px;
+                top:12px;
+                cursor:pointer;
+                font-size:18px;
+            ">👁️</span>
+        </div>
+
+        <button type="submit"
+        style="width:100%;padding:12px;background:#e11d48;color:white;
+        border:none;border-radius:12px;font-size:16px;">
+            Login
+        </button>
+
+    </form>
+
+    <p style="text-align:center;margin-top:15px;">
+        New user?
+        <a href="register.html" style="color:#be123c;text-decoration:none;">
+            Create an account
+        </a>
+    </p>
+
+</div>
+
+<script>
+function toggleLoginPass() {
+    let pass = document.getElementById("loginPass");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

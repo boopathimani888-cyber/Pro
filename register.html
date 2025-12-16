@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+
+<body style="
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#d1fae5,#ecfeff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+">
+
+<div style="
+    width:380px;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+">
+
+    <h2 style="text-align:center;color:#047857;">📝 Create Account</h2>
+    <p style="text-align:center;color:#555;margin-bottom:20px;">
+        Register to access healthcare chatbot
+    </p>
+
+    <form action="register.php" method="post">
+
+        <input type="text" name="name" placeholder="Full Name" required
+        style="width:100%;padding:12px;margin-bottom:15px;
+        border-radius:10px;border:1px solid #a7f3d0;">
+
+        <input type="email" name="email" placeholder="Email Address" required
+        style="width:100%;padding:12px;margin-bottom:15px;
+        border-radius:10px;border:1px solid #a7f3d0;">
+
+        <!-- PASSWORD WITH EYE -->
+        <div style="position:relative;">
+            <input type="password" id="regPass" name="password" placeholder="Password" required
+            style="width:100%;padding:12px;padding-right:40px;margin-bottom:20px;
+            border-radius:10px;border:1px solid #a7f3d0;">
+            
+            <span onclick="toggleRegPass()" style="
+                position:absolute;
+                right:12px;
+                top:12px;
+                cursor:pointer;
+                font-size:18px;
+            ">show</span>
+        </div>
+
+        <button type="submit"
+        style="width:100%;padding:12px;background:#10b981;color:white;
+        border:none;border-radius:12px;font-size:16px;">
+            Register
+        </button>
+
+    </form>
+
+    <p style="text-align:center;margin-top:15px;">
+        Already registered?
+        <a href="login.html" style="color:#047857;text-decoration:none;">
+            Login here
+        </a>
+    </p>
+
+</div>
+
+<script>
+function toggleRegPass() {
+    let pass = document.getElementById("regPass");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
